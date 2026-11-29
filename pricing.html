@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الباقات والأسعار | لور LORE</title>
+  <meta name="description" content="اشترك في باقات رين الذكية واحصل على خصم 11% شهرياً و18% سنوياً و7% على باقات اللورين، مع 50 لورين إضافية هدية الشراء من الموقع الرسمي.">
+  <meta property="og:title" content="الباقات والأسعار | لور LORE">
+  <meta property="og:description" content="عروض الموقع الرسمي لـ LORE: خصم 11% على الباقات الشهرية، 18% على السنوية، 7% على اللورين، و+50 لورين هدية لكل عملية شراء.">
+  <meta property="og:image" content="https://lore.srlor.com/icons/Icon-512.png">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="icon" type="image/png" href="/icons/LORE.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060911;
+      --surface: #0E1525;
+      --surface-soft: rgba(17, 24, 39, 0.72);
+      --border: rgba(255, 255, 255, 0.09);
+      --primary: #2563EB;
+      --cyan: #38BDF8;
+      --emerald: #10B981;
+      --emerald-light: #34D399;
+      --amber: #FBBF24;
+      --purple: #8B5CF6;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --subtle: #64748B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-halo {
+      position: fixed;
+      top: -160px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 920px;
+      height: 540px;
+      background: radial-gradient(circle, rgba(29, 78, 216, 0.28) 0%, rgba(37, 99, 235, 0.14) 38%, rgba(56, 189, 248, 0.04) 68%, rgba(6, 9, 17, 0) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Top NavBar matching LandingPage LoreWebNavBar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(37, 99, 235, 0.4);
+      box-shadow: 0 0 14px rgba(37, 99, 235, 0.25);
+      object-fit: cover;
+    }
+
+    .brand-name {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+    }
+
+    .nav-cta {
+      background: #fff;
+      color: #0A0D14;
+      text-decoration: none;
+      padding: 9px 20px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .nav-cta:hover { transform: translateY(-1px); opacity: 0.94; }
+
+    /* Hero Header */
+    .hero {
+      text-align: center;
+      max-width: 780px;
+      margin: 16px auto 32px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #93C5FD;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .bonus-strip {
+      max-width: 960px;
+      margin: 22px auto 28px;
+      padding: 13px 20px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(37, 99, 235, 0.14));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 24px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .bonus-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Billing Switcher */
+    .toggle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .billing-toggle {
+      display: inline-flex;
+      background: #111827;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 5px;
+      gap: 6px;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Subscriptions Grid */
+    .subs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .plan-card:hover { transform: translateY(-3px); }
+
+    .plan-card.popular {
+      border-color: rgba(59, 130, 246, 0.65);
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.16) 0%, #0E1525 100%);
+      box-shadow: 0 12px 34px rgba(37, 99, 235, 0.22);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .tier-tag {
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .discount-tag {
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald-light);
+      font-size: 11.5px;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .plan-title {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .price-main {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .price-unit {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .price-old {
+      font-size: 12px;
+      color: var(--subtle);
+      text-decoration: line-through;
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    .web-bonus-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      color: var(--emerald-light);
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .features-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 12px;
+      color: #CBD5E1;
+      line-height: 1.4;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--primary);
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-outline {
+      width: 100%;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+    }
+
+    .btn-primary:hover, .btn-outline:hover { opacity: 0.9; }
+
+    /* Coins Section */
+    .section-title {
+      text-align: center;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .coins-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+
+    .coin-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .coin-card.featured {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .coin-total {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--amber);
+      margin-top: 8px;
+    }
+
+    .coin-breakdown {
+      font-size: 11px;
+      color: var(--emerald-light);
+      margin-bottom: 12px;
+    }
+
+    .coin-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .coin-price { font-size: 19px; font-weight: 900; }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      text-align: center;
+      color: var(--subtle);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Checkout Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 450px;
+      background: #0E1525;
+      border: 1px solid rgba(37, 99, 235, 0.4);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-summary {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+
+    .notice-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #BAE6FD;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 1080px) {
+      .subs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .coins-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .subs-grid, .coins-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-halo"></div>
+
+  <div class="container">
+    <nav class="navbar">
+      <a href="/" class="brand">
+        <img src="/icons/LORE.png" alt="LORE" class="brand-icon">
+        <span class="brand-name">LORE</span>
+      </a>
+      <div class="nav-links">
+        <a href="/">الرئيسية</a>
+        <a href="/#features">المزايا</a>
+        <a href="/pricing.html" class="active">الباقات والأسعار</a>
+        <a href="/privacy">الخصوصية</a>
+      </div>
+      <a href="/" class="nav-cta">ابدأ الآن</a>
+    </nav>
+
+    <header class="hero">
+      <div class="pill-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L15 8.5L22 9.3L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>
+        <span>عروض الشراء المباشر عبر الموقع الرسمي</span>
+      </div>
+      <h1>الباقات وحزم اللورين بأسعار الموقع المخفّضة</h1>
+      <p>احصل على نفس مزايا تطبيق لور بأسعار أوفر عند الدفع عبر الموقع: خصم 11% للاشتراكات الشهرية، و18% للسنوية، و7% لحزم اللورين — مع +50 لورين إضافية لجميع عمليات الشراء.</p>
+    </header>
+
+    <div class="bonus-strip">
+      <span class="bonus-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
+        +50 لورين إضافية على جميع مشتريات الموقع
+      </span>
+      <span class="bonus-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+        11% شهري • 18% سنوي • 7% لحزم اللورين
+      </span>
+      <span class="bonus-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        دفع آمن ومشفّر عبر بوابة Stripe
+      </span>
+    </div>
+
+    <div class="toggle-wrap">
+      <div class="billing-toggle">
+        <button id="btn-monthly" class="toggle-btn active" onclick="setBilling(false)">شهري (خصم 11%)</button>
+        <button id="btn-annual" class="toggle-btn" onclick="setBilling(true)">سنوي (خصم 18%)</button>
+      </div>
+    </div>
+
+    <section id="subs-grid" class="subs-grid"></section>
+
+    <h2 class="section-title">حزم شحن اللورين (خصم 7% + 50 لورين هدية الموقع)</h2>
+    <section id="coins-grid" class="coins-grid"></section>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="/">الصفحة الرئيسية</a>
+        <span>•</span>
+        <a href="/privacy">سياسة الخصوصية</a>
+        <span>•</span>
+        <a href="/terms">شروط الاستخدام</a>
+        <span>•</span>
+        <a href="/delete-account">حذف الحساب</a>
+      </div>
+      <p>© 2026 منصة لور (LORE) • <a href="https://lore.srlor.com" style="color:#93C5FD;text-decoration:none;">lore.srlor.com</a></p>
+    </footer>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title" style="font-size:18px;font-weight:900;"></h3>
+          <span style="font-size:12px;color:#94A3B8;">الدفع المشفّر عبر Stripe Checkout</span>
+        </div>
+        <button onclick="closeCheckout()" style="background:none;border:none;color:#94A3B8;font-size:22px;cursor:pointer;">×</button>
+      </div>
+      <div id="modal-summary" class="modal-summary"></div>
+      <input id="recipient-input" class="input-field" type="text" placeholder="حساب لور المستلم (@username أو البريد الإلكتروني)">
+      <div id="endpoint-notice" class="notice-box">
+        لتفعيل الدفع الفوري بأمان، اربط متغير <code>STRIPE_CHECKOUT_ENDPOINT</code> بدالة AWS Lambda التي تحمل مفتاح Stripe السري في بيئة الخادم (دون كشف أي مفتاح سري في ملفات الويب).
+      </div>
+      <button id="confirm-pay-btn" class="btn-primary" onclick="proceedToStripe()">متابعة للدفع الآمن عبر Stripe</button>
+    </div>
+  </div>
+
+  <script>
+    // SECURITY: Secret/restricted Stripe keys (rk_live_... / sk_live_...) must NEVER live in HTML/JS.
+    // Set CHECKOUT_ENDPOINT to your AWS Amplify / Lambda Checkout URL (which uses process.env.STRIPE_SECRET_KEY).
+    const WEB_STRIPE_CONFIG = {
+      publishableKey: 'YOUR_STRIPE_PUBLISHABLE_KEY_HERE',
+      checkoutEndpoint: 'YOUR_STRIPE_CHECKOUT_ENDPOINT_HERE',
+      monthlyDiscount: 0.11,
+      annualDiscount: 0.18,
+      lorinDiscount: 0.07,
+      webBonusLorin: 50
+    };
+
+    const SUBSCRIPTIONS = [
+      {
+        id: 'sub_go',
+        skuMonthly: 'lore_ai_go_monthly',
+        skuAnnual: 'lore_ai_go_annual',
+        title: 'رين غو',
+        badge: 'البداية الذكية',
+        accent: '#10B981',
+        monthlyBase: 11.75,
+        coins: 50,
+        features: [
+          '50 لورين شهرياً في خزنة اللورين',
+          'حدود استخدام أعلى للمحادثات النصية',
+          'وضع التفكير الخفيف لنماذج رين',
+          'تفعيل مؤشر المشاعر لـ 10 شخصيات',
+          'رابطان إضافيان في الملف الشخصي'
+        ]
+      },
+      {
+        id: 'sub_economic',
+        skuMonthly: 'lore_ai_economic_monthly',
+        skuAnnual: 'lore_ai_economic_annual',
+        title: 'رين بلس',
+        badge: 'الباقة المتوازنة',
+        accent: '#06B6D4',
+        monthlyBase: 39.75,
+        coins: 80,
+        features: [
+          '80 لورين شهرياً في خزنة اللورين',
+          'التفكير العميق وبنك الذاكرة الروائية المتصلة',
+          'تفعيل مؤشرات المشاعر الحية مجاناً لجميع الشخصيات',
+          'توليد حتى 4 ردود بديلة لكل حدث روائي',
+          'شارة التوثيق السماوية + توثيق مجتمع واحد'
+        ]
+      },
+      {
+        id: 'sub_pro',
+        skuMonthly: 'lore_ai_pro_monthly',
+        skuAnnual: 'lore_ai_pro_annual',
+        title: 'رين برو',
+        badge: 'الأكثر طلباً',
+        accent: '#3B82F6',
+        popular: true,
+        monthlyBase: 74.99,
+        coins: 200,
+        features: [
+          '200 لورين شهرياً في خزنة اللورين',
+          'محرك رين السردي المتقدم ووضع مخرج الرواية',
+          'بنك الذاكرة العميقة لاستيعاب روايات كاملة',
+          'شارة التوثيق الزرقاء الملكية + توثيق مجتمعين',
+          'أولوية معالجة قصوى وسرعة استجابة فائقة'
+        ]
+      },
+      {
+        id: 'sub_ultra',
+        skuMonthly: 'lore_ai_ultra_monthly',
+        skuAnnual: 'lore_ai_ultra_annual',
+        title: 'رين ألترا',
+        badge: 'النخبة الملكية',
+        accent: '#8B5CF6',
+        monthlyBase: 234.99,
+        coins: 650,
+        features: [
+          '650 عملة لورين شهرياً في خزنة اللورين',
+          'محرك رين الإدراكي العميق وبناء العوالم',
+          'بنك الذاكرة الأسطورية الشاملة للمجلدات',
+          '15 مقطع فيديو سينمائي + استوديو الصوت المخصص',
+          'الشارة الفضية الفاخرة + توثيق 5 مجتمعات'
+        ]
+      }
+    ];
+
+    const COIN_PACKS = [
+      { id: 'pkg_first_purchase', sku: 'lorin_first_purchase_offer', title: 'عرض الشراء الأول', coins: 320, base: 3.99, featured: true },
+      { id: 'pkg_starter', sku: 'lorin_pack_starter', title: 'حزمة البداية', coins: 200, base: 3.99 },
+      { id: 'pkg_writer', sku: 'lorin_pack_writer', title: 'حزمة الكاتب', coins: 450, base: 7.99 },
+      { id: 'pkg_novelist', sku: 'lorin_pack_novelist', title: 'حزمة الروائي', coins: 950, base: 17.99, featured: true },
+      { id: 'pkg_legend', sku: 'lorin_pack_legend', title: 'حزمة الأسطورة', coins: 1600, base: 27.99, featured: true }
+    ];
+
+    let isAnnual = false;
+    let activeCheckoutItem = null;
+
+    function setBilling(annual) {
+      isAnnual = annual;
+      document.getElementById('btn-monthly').classList.toggle('active', !annual);
+      document.getElementById('btn-annual').classList.toggle('active', annual);
+      renderSubscriptions();
+    }
+
+    function renderSubscriptions() {
+      const grid = document.getElementById('subs-grid');
+      grid.innerHTML = SUBSCRIPTIONS.map(sub => {
+        const regularPrice = isAnnual ? +(sub.monthlyBase * 12).toFixed(2) : sub.monthlyBase;
+        const discountRate = isAnnual ? WEB_STRIPE_CONFIG.annualDiscount : WEB_STRIPE_CONFIG.monthlyDiscount;
+        const webPrice = (regularPrice * (1 - discountRate)).toFixed(2);
+        const unitLabel = isAnnual ? 'ر.س / سنوياً' : 'ر.س / شهرياً';
+        const discountLabel = isAnnual ? '-18%' : '-11%';
+
+        return `
+          <article class="plan-card ${sub.popular ? 'popular' : ''}">
+            <div class="plan-top">
+              <span class="tier-tag" style="background:${sub.accent}24;color:${sub.accent};border:1px solid ${sub.accent}55;">${sub.badge}</span>
+              <span class="discount-tag">${discountLabel}</span>
+            </div>
+            <h3 class="plan-title">${sub.title}</h3>
+            <div class="price-row">
+              <span class="price-main">${webPrice}</span>
+              <span class="price-unit">${unitLabel}</span>
+            </div>
+            <div class="price-old">${regularPrice.toFixed(2)} ر.س قبل الخصم</div>
+            <div class="web-bonus-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              <span>+50 لورين إضافية هدية الموقع</span>
+            </div>
+            <ul class="features-list">
+              ${sub.features.map(f => `
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${sub.accent}" stroke-width="2.6" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>${f}</span>
+                </li>
+              `).join('')}
+            </ul>
+            <button class="${sub.popular ? 'btn-primary' : 'btn-outline'}" onclick="openSubCheckout('${sub.id}')">اشتراك عبر الموقع</button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCoins() {
+      const grid = document.getElementById('coins-grid');
+      grid.innerHTML = COIN_PACKS.map(pack => {
+        const webPrice = (pack.base * (1 - WEB_STRIPE_CONFIG.lorinDiscount)).toFixed(2);
+        const totalCoins = pack.coins + WEB_STRIPE_CONFIG.webBonusLorin;
+        return `
+          <article class="coin-card ${pack.featured ? 'featured' : ''}">
+            <div class="plan-top" style="margin-bottom:8px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 3.5a2.5 2.5 0 0 1-5 0"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+              <span class="discount-tag">-7%</span>
+            </div>
+            <h3 style="font-size:15.5px;font-weight:800;">${pack.title}</h3>
+            <div class="coin-total">${totalCoins} لورين إجمالاً</div>
+            <div class="coin-breakdown">(${pack.coins} + 50 هدية الموقع)</div>
+            <div class="coin-price-row">
+              <span class="coin-price">${webPrice} ر.س</span>
+              <span class="price-old" style="margin:0;">${pack.base.toFixed(2)}</span>
+            </div>
+            <button class="btn-outline" style="margin-top:auto;" onclick="openCoinCheckout('${pack.id}')">شراء الآن</button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openSubCheckout(subId) {
+      const sub = SUBSCRIPTIONS.find(s => s.id === subId);
+      if (!sub) return;
+      const regular = isAnnual ? +(sub.monthlyBase * 12).toFixed(2) : sub.monthlyBase;
+      const rate = isAnnual ? WEB_STRIPE_CONFIG.annualDiscount : WEB_STRIPE_CONFIG.monthlyDiscount;
+      const finalPrice = +(regular * (1 - rate)).toFixed(2);
+      activeCheckoutItem = {
+        id: sub.id,
+        sku: isAnnual ? sub.skuAnnual : sub.skuMonthly,
+        isSubscription: true,
+        isAnnual,
+        title: sub.title + (isAnnual ? ' (سنوي)' : ' (شهري)'),
+        regular,
+        discountPct: isAnnual ? 18 : 11,
+        finalPrice,
+        baseCoins: sub.coins,
+        totalCoins: sub.coins + WEB_STRIPE_CONFIG.webBonusLorin
+      };
+      showModal();
+    }
+
+    function openCoinCheckout(packId) {
+      const pack = COIN_PACKS.find(p => p.id === packId);
+      if (!pack) return;
+      const finalPrice = +(pack.base * (1 - WEB_STRIPE_CONFIG.lorinDiscount)).toFixed(2);
+      activeCheckoutItem = {
+        id: pack.id,
+        sku: pack.sku,
+        isSubscription: false,
+        isAnnual: false,
+        title: pack.title,
+        regular: pack.base,
+        discountPct: 7,
+        finalPrice,
+        baseCoins: pack.coins,
+        totalCoins: pack.coins + WEB_STRIPE_CONFIG.webBonusLorin
+      };
+      showModal();
+    }
+
+    function showModal() {
+      const item = activeCheckoutItem;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-summary').innerHTML = `
+        <div class="summary-row"><span style="color:#94A3B8">السعر الأصلي</span><span style="text-decoration:line-through;color:#64748B">${item.regular.toFixed(2)} ر.س</span></div>
+        <div class="summary-row"><span style="color:#94A3B8">سعر الموقع (-${item.discountPct}%)</span><span style="color:#38BDF8;font-weight:800">${item.finalPrice.toFixed(2)} ر.س</span></div>
+        <div class="summary-row" style="border-top:1px solid rgba(255,255,255,0.08);margin-top:6px;padding-top:8px;"><span style="color:#94A3B8">الرصيد + هدية الموقع</span><span style="color:#34D399;font-weight:800">${item.baseCoins} + 50 = ${item.totalCoins} لورين</span></div>
+      `;
+      document.getElementById('endpoint-notice').style.display = 'none';
+      document.getElementById('checkout-modal').classList.add('open');
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkout-modal').classList.remove('open');
+    }
+
+    async function proceedToStripe() {
+      const recipient = document.getElementById('recipient-input').value.trim();
+      if (!WEB_STRIPE_CONFIG.checkoutEndpoint.startsWith('https://')) {
+        document.getElementById('endpoint-notice').style.display = 'block';
+        return;
+      }
+      const btn = document.getElementById('confirm-pay-btn');
+      btn.disabled = true;
+      try {
+        const res = await fetch(WEB_STRIPE_CONFIG.checkoutEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...activeCheckoutItem,
+            webBonusLorin: WEB_STRIPE_CONFIG.webBonusLorin,
+            recipient
+          })
+        });
+        const data = await res.json();
+        const url = data.checkoutUrl || data.url;
+        if (url && url.startsWith('https://')) {
+          window.location.href = url;
+        }
+      } catch (e) {
+        document.getElementById('endpoint-notice').style.display = 'block';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    renderSubscriptions();
+    renderCoins();
+  </script>
+</body>
+</html>
