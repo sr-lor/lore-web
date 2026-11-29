@@ -187,7 +187,22 @@
     .toggle-wrap {
       display: flex;
       justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
       margin-bottom: 30px;
+    }
+
+    .currency-select {
+      background: #111827;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 14px;
+      cursor: pointer;
     }
 
     .billing-toggle {
@@ -560,6 +575,14 @@
         <button id="btn-monthly" class="toggle-btn active" onclick="setBilling(false)">شهري (خصم 11%)</button>
         <button id="btn-annual" class="toggle-btn" onclick="setBilling(true)">سنوي (خصم 18%)</button>
       </div>
+      <select id="currency-select" class="currency-select" onchange="setCurrency(this.value)">
+        <option value="SAR">ريال سعودي (SAR)</option>
+        <option value="USD">دولار أمريكي (USD)</option>
+        <option value="AED">درهم إماراتي (AED)</option>
+        <option value="QAR">ريال قطري (QAR)</option>
+        <option value="EUR">يورو (EUR)</option>
+        <option value="GBP">جنيه إسترليني (GBP)</option>
+      </select>
     </div>
 
     <section id="subs-grid" class="subs-grid"></section>
@@ -692,8 +715,34 @@
       { id: 'pkg_legend', sku: 'lore_coins_1900', title: 'حزمة الأسطورة', coins: 1600, base: 27.99, featured: true }
     ];
 
+    const CURRENCIES = {
+      SAR: { rate: 1.0, symbol: 'ر.س' },
+      USD: { rate: 0.2667, symbol: '$' },
+      AED: { rate: 0.9793, symbol: 'د.إ' },
+      QAR: { rate: 0.9707, symbol: 'ر.ق' },
+      EUR: { rate: 0.246, symbol: '€' },
+      GBP: { rate: 0.211, symbol: '£' }
+    };
+
+    let selectedCurrency = 'SAR';
     let isAnnual = false;
     let activeCheckoutItem = null;
+
+    function fmtCurrency(sarAmount) {
+      const cfg = CURRENCIES[selectedCurrency] || CURRENCIES.SAR;
+      return (sarAmount * cfg.rate).toFixed(2) + ' ' + cfg.symbol;
+    }
+
+    function fmtAmountOnly(sarAmount) {
+      const cfg = CURRENCIES[selectedCurrency] || CURRENCIES.SAR;
+      return (sarAmount * cfg.rate).toFixed(2);
+    }
+
+    function setCurrency(code) {
+      selectedCurrency = CURRENCIES[code] ? code : 'SAR';
+      renderSubscriptions();
+      renderCoins();
+    }
 
     function setBilling(annual) {
       isAnnual = annual;
@@ -704,11 +753,12 @@
 
     function renderSubscriptions() {
       const grid = document.getElementById('subs-grid');
+      const cfg = CURRENCIES[selectedCurrency] || CURRENCIES.SAR;
       grid.innerHTML = SUBSCRIPTIONS.map(sub => {
-        const regularPrice = isAnnual ? +(sub.monthlyBase * 12).toFixed(2) : sub.monthlyBase;
+        const regularSar = isAnnual ? +(sub.monthlyBase * 12).toFixed(2) : sub.monthlyBase;
         const discountRate = isAnnual ? WEB_STRIPE_CONFIG.annualDiscount : WEB_STRIPE_CONFIG.monthlyDiscount;
-        const webPrice = (regularPrice * (1 - discountRate)).toFixed(2);
-        const unitLabel = isAnnual ? 'ر.س / سنوياً' : 'ر.س / شهرياً';
+        const webSar = +(regularSar * (1 - discountRate)).toFixed(2);
+        const unitLabel = `${cfg.symbol} / ${isAnnual ? 'سنوياً' : 'شهرياً'}`;
         const discountLabel = isAnnual ? '-18%' : '-11%';
 
         return `
@@ -719,10 +769,10 @@
             </div>
             <h3 class="plan-title">${sub.title}</h3>
             <div class="price-row">
-              <span class="price-main">${webPrice}</span>
+              <span class="price-main">${fmtAmountOnly(webSar)}</span>
               <span class="price-unit">${unitLabel}</span>
             </div>
-            <div class="price-old">${regularPrice.toFixed(2)} ر.س قبل الخصم</div>
+            <div class="price-old">${fmtCurrency(regularSar)} قبل الخصم</div>
             <div class="web-bonus-box">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
               <span>+50 لورين إضافية هدية الموقع</span>
@@ -744,7 +794,7 @@
     function renderCoins() {
       const grid = document.getElementById('coins-grid');
       grid.innerHTML = COIN_PACKS.map(pack => {
-        const webPrice = (pack.base * (1 - WEB_STRIPE_CONFIG.lorinDiscount)).toFixed(2);
+        const webSar = +(pack.base * (1 - WEB_STRIPE_CONFIG.lorinDiscount)).toFixed(2);
         const totalCoins = pack.coins + WEB_STRIPE_CONFIG.webBonusLorin;
         return `
           <article class="coin-card ${pack.featured ? 'featured' : ''}">
@@ -756,8 +806,8 @@
             <div class="coin-total">${totalCoins} لورين إجمالاً</div>
             <div class="coin-breakdown">(${pack.coins} + 50 هدية الموقع)</div>
             <div class="coin-price-row">
-              <span class="coin-price">${webPrice} ر.س</span>
-              <span class="price-old" style="margin:0;">${pack.base.toFixed(2)}</span>
+              <span class="coin-price">${fmtCurrency(webSar)}</span>
+              <span class="price-old" style="margin:0;">${fmtAmountOnly(pack.base)}</span>
             </div>
             <button class="btn-outline" style="margin-top:auto;" onclick="openCoinCheckout('${pack.id}')">شراء الآن</button>
           </article>
@@ -809,8 +859,8 @@
       const item = activeCheckoutItem;
       document.getElementById('modal-title').textContent = item.title;
       document.getElementById('modal-summary').innerHTML = `
-        <div class="summary-row"><span style="color:#94A3B8">السعر الأصلي</span><span style="text-decoration:line-through;color:#64748B">${item.regular.toFixed(2)} ر.س</span></div>
-        <div class="summary-row"><span style="color:#94A3B8">سعر الموقع (-${item.discountPct}%)</span><span style="color:#38BDF8;font-weight:800">${item.finalPrice.toFixed(2)} ر.س</span></div>
+        <div class="summary-row"><span style="color:#94A3B8">السعر الأصلي</span><span style="text-decoration:line-through;color:#64748B">${fmtCurrency(item.regular)}</span></div>
+        <div class="summary-row"><span style="color:#94A3B8">سعر الموقع (-${item.discountPct}%)</span><span style="color:#38BDF8;font-weight:800">${fmtCurrency(item.finalPrice)}</span></div>
         <div class="summary-row" style="border-top:1px solid rgba(255,255,255,0.08);margin-top:6px;padding-top:8px;"><span style="color:#94A3B8">الرصيد + هدية الموقع</span><span style="color:#34D399;font-weight:800">${item.baseCoins} + 50 = ${item.totalCoins} لورين</span></div>
       `;
       document.getElementById('endpoint-notice').style.display = 'none';
