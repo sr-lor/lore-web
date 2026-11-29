@@ -170,7 +170,106 @@
       }
       lastTouchEnd = now;
     }, false);
+
+    // Internal Embedded Stripe PaymentElement Overlay for LORE Web Checkout
+    window.loreLaunchInternalStripePayment = async function (optsJson) {
+      var opts = typeof optsJson === 'string' ? JSON.parse(optsJson) : optsJson;
+      if (!window.Stripe) {
+        return JSON.stringify({ success: false, error: 'Stripe.js is not loaded yet.' });
+      }
+      if (!opts.publishableKey || opts.publishableKey.indexOf('pk_') !== 0) {
+        return JSON.stringify({
+          success: false,
+          errorCode: 'MISSING_PUBLISHABLE_KEY',
+          error: 'Stripe Publishable Key (pk_live_...) is required for embedded checkout.'
+        });
+      }
+
+      return new Promise(function (resolve) {
+        var existing = document.getElementById('lore-stripe-internal-backdrop');
+        if (existing) existing.remove();
+
+        var backdrop = document.createElement('div');
+        backdrop.id = 'lore-stripe-internal-backdrop';
+        backdrop.setAttribute('dir', opts.dir || 'rtl');
+        backdrop.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(2,6,23,0.82);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Tajawal,Cairo,sans-serif;';
+
+        var modal = document.createElement('div');
+        modal.style.cssText = 'width:100%;max-width:460px;background:#0E1525;border:1px solid rgba(56,189,248,0.35);border-radius:24px;padding:24px;color:#F8FAFC;box-shadow:0 24px 60px rgba(0,0,0,0.65);';
+        modal.innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">' +
+            '<div>' +
+              '<div style="font-size:17px;font-weight:800;color:#fff;">' + (opts.title || 'LORE Checkout') + '</div>' +
+              '<div style="font-size:12px;color:#34D399;margin-top:2px;">' + (opts.subtitle || '+50 لورين هدية الموقع') + '</div>' +
+            '</div>' +
+            '<button id="lore-stripe-close" style="background:rgba(255,255,255,0.08);border:none;color:#CBD5E1;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px;">×</button>' +
+          '</div>' +
+          '<div id="lore-payment-element" style="margin:12px 0 16px;"></div>' +
+          '<div id="lore-payment-err" style="display:none;color:#FCA5A5;font-size:12px;margin-bottom:10px;background:rgba(239,68,68,0.12);padding:8px 10px;border-radius:10px;"></div>' +
+          '<button id="lore-stripe-submit" style="width:100%;border:none;border-radius:14px;padding:13px 16px;background:#2563EB;color:#fff;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;">' +
+            (opts.payLabel || 'تأكيد الدفع الداخلي') +
+          '</button>';
+
+        backdrop.appendChild(modal);
+        document.body.appendChild(backdrop);
+
+        var stripe = window.Stripe(opts.publishableKey);
+        var elements = stripe.elements({
+          clientSecret: opts.clientSecret,
+          appearance: {
+            theme: 'night',
+            variables: {
+              colorPrimary: '#2563EB',
+              colorBackground: '#131C31',
+              colorText: '#F8FAFC',
+              borderRadius: '12px',
+              fontFamily: 'Tajawal, Cairo, sans-serif'
+            }
+          }
+        });
+        var paymentEl = elements.create('payment');
+        paymentEl.mount('#lore-payment-element');
+
+        document.getElementById('lore-stripe-close').onclick = function () {
+          backdrop.remove();
+          resolve(JSON.stringify({ success: false, canceled: true }));
+        };
+
+        document.getElementById('lore-stripe-submit').onclick = async function () {
+          var btn = document.getElementById('lore-stripe-submit');
+          var errBox = document.getElementById('lore-payment-err');
+          btn.disabled = true;
+          btn.style.opacity = '0.7';
+          errBox.style.display = 'none';
+
+          var res = await stripe.confirmPayment({
+            elements: elements,
+            redirect: 'if_required'
+          });
+          if (res.error) {
+            errBox.textContent = res.error.message || 'Payment failed';
+            errBox.style.display = 'block';
+            btn.disabled = false;
+            btn.style.opacity = '1';
+            return;
+          }
+          if (res.paymentIntent && res.paymentIntent.status === 'succeeded') {
+            backdrop.remove();
+            resolve(JSON.stringify({
+              success: true,
+              paymentIntentId: res.paymentIntent.id
+            }));
+          } else {
+            errBox.textContent = 'حالة الدفع: ' + (res.paymentIntent ? res.paymentIntent.status : 'unknown');
+            errBox.style.display = 'block';
+            btn.disabled = false;
+            btn.style.opacity = '1';
+          }
+        };
+      });
+    };
   </script>
+  <script src="https://js.stripe.com/v3/" defer></script>
   <script src="flutter_bootstrap.js?v=6" async></script>
 </body>
 </html>
