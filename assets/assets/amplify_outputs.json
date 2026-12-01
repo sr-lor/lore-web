@@ -1,4 +1,4 @@
-{
+﻿{
   "auth": {
     "user_pool_id": "eu-west-1_M2j01adnq",
     "aws_region": "eu-west-1",
@@ -23,7 +23,7 @@
       "require_symbols": true,
       "require_uppercase": true
     },
-    "unauthenticated_identities_enabled": true,
+        "unauthenticated_identities_enabled": true,
     "oauth": {
       "domain": "lore-app-auth.auth.eu-west-1.amazoncognito.com",
       "redirect_sign_in_uri": [
@@ -7276,6 +7276,76 @@
               "isRequired": false,
               "attributes": []
             },
+            "regularAmountSar": {
+              "name": "regularAmountSar",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": false,
+              "attributes": []
+            },
+            "tierDiscountSar": {
+              "name": "tierDiscountSar",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": false,
+              "attributes": []
+            },
+            "bundleDiscountSar": {
+              "name": "bundleDiscountSar",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": false,
+              "attributes": []
+            },
+            "bundleDiscountRate": {
+              "name": "bundleDiscountRate",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": false,
+              "attributes": []
+            },
+            "firstPurchaseDiscountSar": {
+              "name": "firstPurchaseDiscountSar",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": false,
+              "attributes": []
+            },
+            "totalDiscountSar": {
+              "name": "totalDiscountSar",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": false,
+              "attributes": []
+            },
+            "bundleDiscountApplied": {
+              "name": "bundleDiscountApplied",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false,
+              "attributes": []
+            },
+            "firstPurchaseDiscountApplied": {
+              "name": "firstPurchaseDiscountApplied",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false,
+              "attributes": []
+            },
+            "totalItemsCount": {
+              "name": "totalItemsCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "totalCoins": {
+              "name": "totalCoins",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
             "webBonusLorin": {
               "name": "webBonusLorin",
               "isArray": false,
@@ -7287,6 +7357,13 @@
               "name": "cashbackEarned",
               "isArray": false,
               "type": "Float",
+              "isRequired": false,
+              "attributes": []
+            },
+            "customerAttached": {
+              "name": "customerAttached",
+              "isArray": false,
+              "type": "Boolean",
               "isRequired": false,
               "attributes": []
             },
@@ -7675,6 +7752,30 @@
             },
             "recipientHint": {
               "name": "recipientHint",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "itemsJson": {
+              "name": "itemsJson",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "buyerName": {
+              "name": "buyerName",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "buyerUsername": {
+              "name": "buyerUsername",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "buyerEmail": {
+              "name": "buyerEmail",
               "isArray": false,
               "type": "String",
               "isRequired": false
