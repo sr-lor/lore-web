@@ -7826,6 +7826,12 @@
               "isArray": false,
               "type": "String",
               "isRequired": false
+            },
+            "giftMessage": {
+              "name": "giftMessage",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
             }
           }
         },

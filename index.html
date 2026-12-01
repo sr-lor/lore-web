@@ -268,6 +268,7 @@
             '<span style="width:16px;height:16px;border:2px solid rgba(147,197,253,0.3);border-top-color:#38BDF8;border-radius:50%;display:inline-block;animation:spin 0.8s linear infinite;"></span>' +
             '<span>' + L10N.loading + '</span>' +
           '</div>' +
+          '<div id="lore-express-checkout" style="display:none;margin:10px 0 12px;"></div>' +
           '<div id="lore-payment-element" dir="' + dirStr + '" style="display:block;width:100%;min-height:48px;margin:12px 0 16px;"></div>' +
           '<div id="lore-payment-err" style="display:none;color:#FCA5A5;font-size:12px;margin-bottom:10px;background:rgba(239,68,68,0.12);padding:8px 10px;border-radius:10px;"></div>' +
           '<button id="lore-stripe-submit" type="button" style="width:100%;border:none;border-radius:14px;padding:13px 16px;background:#2563EB;color:#fff;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;">' +
@@ -388,24 +389,73 @@
               }
             }
           });
+          // Express Checkout Element for Apple Pay & Google Pay (no Link)
+          try {
+            var expressBox = document.getElementById('lore-express-checkout');
+            var expressEl = elements.create('expressCheckout', {
+              wallets: {
+                applePay: 'auto',
+                googlePay: 'auto',
+                link: 'never'
+              },
+              buttonType: {
+                applePay: 'buy',
+                googlePay: 'pay'
+              },
+              buttonTheme: {
+                applePay: 'white-outline',
+                googlePay: 'white'
+              }
+            });
+            expressEl.on('ready', function (ev) {
+              if (ev && ev.availablePaymentMethods && (ev.availablePaymentMethods.applePay || ev.availablePaymentMethods.googlePay)) {
+                if (expressBox) expressBox.style.display = 'block';
+              }
+            });
+            expressEl.on('confirm', async function () {
+              var result = await stripe.confirmPayment({
+                elements: elements,
+                confirmParams: {
+                  return_url: window.location.href,
+                  payment_method_data: (opts.billingName || opts.billingEmail) ? {
+                    billing_details: {
+                      name: opts.billingName || undefined,
+                      email: opts.billingEmail || undefined
+                    }
+                  } : undefined
+                },
+                redirect: 'if_required'
+              });
+              if (result.error) {
+                showErr(result.error.message || L10N.payFailed);
+                return;
+              }
+              if (result.paymentIntent && (result.paymentIntent.status === 'succeeded' || result.paymentIntent.status === 'processing')) {
+                backdrop.remove();
+                resolve(JSON.stringify({ success: true, paymentIntentId: result.paymentIntent.id }));
+              }
+            });
+            expressEl.mount('#lore-express-checkout');
+          } catch (_) {}
+
           var paymentElOpts = {
             wallets: {
-              applePay: 'auto',
-              googlePay: 'auto'
+              applePay: 'never',
+              googlePay: 'never',
+              link: 'never'
+            },
+            fields: {
+              billingDetails: {
+                name: 'never',
+                email: 'never',
+                phone: 'never'
+              }
             },
             layout: {
               type: 'tabs',
               defaultCollapsed: false
             }
           };
-          if (opts.billingName || opts.billingEmail) {
-            paymentElOpts.defaultValues = {
-              billingDetails: {
-                name: opts.billingName || undefined,
-                email: opts.billingEmail || undefined
-              }
-            };
-          }
           paymentEl = elements.create('payment', paymentElOpts);
           paymentEl.on('ready', function () {
             markReady();
@@ -447,14 +497,13 @@
 
           try {
             var res;
-            var billingDetails = {};
-            if (opts.billingName && String(opts.billingName).trim()) {
-              billingDetails.name = String(opts.billingName).trim();
-            }
+            var billingDetails = {
+              name: (opts.billingName && String(opts.billingName).trim()) || 'LORE Member'
+            };
             if (opts.billingEmail && String(opts.billingEmail).trim().indexOf('@') > -1) {
               billingDetails.email = String(opts.billingEmail).trim();
             }
-            var hasBilling = Object.keys(billingDetails).length > 0;
+            var hasBilling = true;
             if (activeMode === 'card' && cardEl) {
               res = await stripe.confirmCardPayment(opts.clientSecret, {
                 payment_method: hasBilling
