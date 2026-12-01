@@ -1,9 +1,0 @@
-node_modules/
-.DS_Store
-*.log
-.env.local
-.env
-*.env
-*gemini-key.json
-*fcm_service_account.json
-*fcm_bridge_config.json

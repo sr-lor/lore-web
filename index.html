@@ -429,15 +429,31 @@
 
           try {
             var res;
+            var billingDetails = {};
+            if (opts.billingName && String(opts.billingName).trim()) {
+              billingDetails.name = String(opts.billingName).trim();
+            }
+            if (opts.billingEmail && String(opts.billingEmail).trim().indexOf('@') > -1) {
+              billingDetails.email = String(opts.billingEmail).trim();
+            }
+            var hasBilling = Object.keys(billingDetails).length > 0;
             if (activeMode === 'card' && cardEl) {
               res = await stripe.confirmCardPayment(opts.clientSecret, {
-                payment_method: { card: cardEl }
+                payment_method: hasBilling
+                  ? { card: cardEl, billing_details: billingDetails }
+                  : { card: cardEl }
               });
             } else {
-              res = await stripe.confirmPayment({
+              var payOpts = {
                 elements: elements,
                 redirect: 'if_required'
-              });
+              };
+              if (hasBilling) {
+                payOpts.confirmParams = {
+                  payment_method_data: { billing_details: billingDetails }
+                };
+              }
+              res = await stripe.confirmPayment(payOpts);
             }
             if (res.error) {
               showErr(res.error.message || L10N.payFailed);

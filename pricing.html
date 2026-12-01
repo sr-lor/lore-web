@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>الباقات والأسعار | لور LORE</title>
-  <meta name="description" content="اشترك في باقات رين الذكية واحصل على خصم 11% شهرياً و18% سنوياً و7% على باقات اللورين، مع 50 لورين إضافية هدية الشراء من الموقع الرسمي.">
+  <meta name="description" content="اشترك في باقات رين الذكية واحصل على خصم 10% شهرياً و20% سنوياً، و5% إلى 10% على باقات اللورين، بالإضافة إلى خصم 10% إضافي عند الشراء بفاتورة واحدة مع +50 لورين هدية.">
   <meta property="og:title" content="الباقات والأسعار | لور LORE">
-  <meta property="og:description" content="عروض الموقع الرسمي لـ LORE: خصم 11% على الباقات الشهرية، 18% على السنوية، 7% على اللورين، و+50 لورين هدية لكل عملية شراء.">
+  <meta property="og:description" content="عروض الموقع الرسمي لـ LORE: خصم 10% شهرياً، 20% سنوياً، 5%-10% على اللورين، وخصم 10% إضافي للفاتورة المجمّعة.">
   <meta property="og:image" content="https://lore.srlor.com/icons/Icon-512.png">
   <meta name="theme-color" content="#2563EB">
   <link rel="icon" type="image/png" href="/icons/LORE.png">
@@ -549,31 +549,31 @@
     <header class="hero">
       <div class="pill-badge">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L15 8.5L22 9.3L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>
-        <span>عروض الشراء المباشر عبر الموقع الرسمي</span>
+        <span>عروض الشراء المباشر وسلة الفاتورة الواحدة</span>
       </div>
-      <h1>الباقات وحزم اللورين بأسعار الموقع المخفّضة</h1>
-      <p>احصل على نفس مزايا تطبيق لور بأسعار أوفر عند الدفع عبر الموقع: خصم 11% للاشتراكات الشهرية، و18% للسنوية، و7% لحزم اللورين — مع +50 لورين إضافية لجميع عمليات الشراء.</p>
+      <h1>وفّر رسوم المتاجر مع خصومات الموقع والفاتورة الواحدة</h1>
+      <p>خصم 10% للاشتراكات الشهرية و20% للسنوية، و5% إلى 10% لحزم اللورين — بالإضافة إلى خصم 10% إضافي على كامل الفاتورة عند جمع باقتين أو أكثر، مع +50 لورين هدية لكل عنصر.</p>
     </header>
 
     <div class="bonus-strip">
       <span class="bonus-item">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
-        +50 لورين إضافية على جميع مشتريات الموقع
+        +50 لورين هدية الموقع لكل عنصر في الفاتورة
       </span>
       <span class="bonus-item">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
-        11% شهري • 18% سنوي • 7% لحزم اللورين
+        10% شهري • 20% سنوي • 5%-10% اللورين • +10% للفاتورة المجمّعة
       </span>
       <span class="bonus-item">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        دفع آمن ومشفّر عبر بوابة Stripe
+        ربط تلقائي بحسابك ودفع مشفّر عبر Stripe
       </span>
     </div>
 
     <div class="toggle-wrap">
       <div class="billing-toggle">
-        <button id="btn-monthly" class="toggle-btn active" onclick="setBilling(false)">شهري (خصم 11%)</button>
-        <button id="btn-annual" class="toggle-btn" onclick="setBilling(true)">سنوي (خصم 18%)</button>
+        <button id="btn-monthly" class="toggle-btn active" onclick="setBilling(false)">شهري (خصم 10%)</button>
+        <button id="btn-annual" class="toggle-btn" onclick="setBilling(true)">سنوي (خصم 20%)</button>
       </div>
       <select id="currency-select" class="currency-select" onchange="setCurrency(this.value)">
         <option value="SAR">ريال سعودي (SAR)</option>
@@ -587,7 +587,7 @@
 
     <section id="subs-grid" class="subs-grid"></section>
 
-    <h2 class="section-title">حزم شحن اللورين (خصم 7% + 50 لورين هدية الموقع)</h2>
+    <h2 class="section-title">حزم شحن اللورين (5% إلى 10% + 50 لورين هدية لكل حزمة)</h2>
     <section id="coins-grid" class="coins-grid"></section>
 
     <footer class="footer">
@@ -615,11 +615,10 @@
         <button onclick="closeCheckout()" style="background:none;border:none;color:#94A3B8;font-size:22px;cursor:pointer;">×</button>
       </div>
       <div id="modal-summary" class="modal-summary"></div>
-      <input id="recipient-input" class="input-field" type="text" placeholder="حساب لور المستلم (@username أو البريد الإلكتروني)">
-      <div id="endpoint-notice" class="notice-box">
-        لتفعيل الدفع الفوري بأمان، اربط متغير <code>STRIPE_CHECKOUT_ENDPOINT</code> بدالة AWS Lambda التي تحمل مفتاح Stripe السري في بيئة الخادم (دون كشف أي مفتاح سري في ملفات الويب).
+      <div style="padding:10px 12px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);color:#6EE7B7;font-size:12px;margin-bottom:14px;">
+        يتم ربط عملية الشراء تلقائياً بحسابك المسجل في لور دون الحاجة لأي إدخال يدوي.
       </div>
-      <button id="confirm-pay-btn" class="btn-primary" onclick="proceedToStripe()">متابعة للدفع الآمن عبر Stripe</button>
+      <a href="/pricing" class="btn-primary" style="display:block;text-align:center;text-decoration:none;">المتابعة إلى بوابة الشراء التفاعلية</a>
     </div>
   </div>
 
@@ -629,9 +628,12 @@
     const WEB_STRIPE_CONFIG = {
       publishableKey: 'YOUR_STRIPE_PUBLISHABLE_KEY_HERE',
       checkoutEndpoint: 'YOUR_STRIPE_CHECKOUT_ENDPOINT_HERE',
-      monthlyDiscount: 0.11,
-      annualDiscount: 0.18,
-      lorinDiscount: 0.07,
+      monthlyDiscount: 0.10,
+      annualDiscount: 0.20,
+      smallPackDiscount: 0.05,
+      firstPurchaseDiscount: 0.07,
+      legendPackDiscount: 0.10,
+      bundleExtraDiscount: 0.10,
       webBonusLorin: 50
     };
 
@@ -759,7 +761,7 @@
         const discountRate = isAnnual ? WEB_STRIPE_CONFIG.annualDiscount : WEB_STRIPE_CONFIG.monthlyDiscount;
         const webSar = +(regularSar * (1 - discountRate)).toFixed(2);
         const unitLabel = `${cfg.symbol} / ${isAnnual ? 'سنوياً' : 'شهرياً'}`;
-        const discountLabel = isAnnual ? '-18%' : '-11%';
+        const discountLabel = isAnnual ? '-20%' : '-10%';
 
         return `
           <article class="plan-card ${sub.popular ? 'popular' : ''}">
@@ -791,16 +793,24 @@
       }).join('');
     }
 
+    function getCoinDiscount(packId) {
+      if (packId === 'pkg_first_purchase') return WEB_STRIPE_CONFIG.firstPurchaseDiscount;
+      if (packId === 'pkg_legend') return WEB_STRIPE_CONFIG.legendPackDiscount;
+      return WEB_STRIPE_CONFIG.smallPackDiscount;
+    }
+
     function renderCoins() {
       const grid = document.getElementById('coins-grid');
       grid.innerHTML = COIN_PACKS.map(pack => {
-        const webSar = +(pack.base * (1 - WEB_STRIPE_CONFIG.lorinDiscount)).toFixed(2);
+        const discRate = getCoinDiscount(pack.id);
+        const discPct = Math.round(discRate * 100);
+        const webSar = +(pack.base * (1 - discRate)).toFixed(2);
         const totalCoins = pack.coins + WEB_STRIPE_CONFIG.webBonusLorin;
         return `
           <article class="coin-card ${pack.featured ? 'featured' : ''}">
             <div class="plan-top" style="margin-bottom:8px;">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 3.5a2.5 2.5 0 0 1-5 0"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
-              <span class="discount-tag">-7%</span>
+              <span class="discount-tag">-${discPct}%</span>
             </div>
             <h3 style="font-size:15.5px;font-weight:800;">${pack.title}</h3>
             <div class="coin-total">${totalCoins} لورين إجمالاً</div>
@@ -828,7 +838,7 @@
         isAnnual,
         title: sub.title + (isAnnual ? ' (سنوي)' : ' (شهري)'),
         regular,
-        discountPct: isAnnual ? 18 : 11,
+        discountPct: isAnnual ? 20 : 10,
         finalPrice,
         baseCoins: sub.coins,
         totalCoins: sub.coins + WEB_STRIPE_CONFIG.webBonusLorin
@@ -839,7 +849,8 @@
     function openCoinCheckout(packId) {
       const pack = COIN_PACKS.find(p => p.id === packId);
       if (!pack) return;
-      const finalPrice = +(pack.base * (1 - WEB_STRIPE_CONFIG.lorinDiscount)).toFixed(2);
+      const discRate = getCoinDiscount(pack.id);
+      const finalPrice = +(pack.base * (1 - discRate)).toFixed(2);
       activeCheckoutItem = {
         id: pack.id,
         sku: pack.sku,
@@ -847,7 +858,7 @@
         isAnnual: false,
         title: pack.title,
         regular: pack.base,
-        discountPct: 7,
+        discountPct: Math.round(discRate * 100),
         finalPrice,
         baseCoins: pack.coins,
         totalCoins: pack.coins + WEB_STRIPE_CONFIG.webBonusLorin
@@ -863,7 +874,6 @@
         <div class="summary-row"><span style="color:#94A3B8">سعر الموقع (-${item.discountPct}%)</span><span style="color:#38BDF8;font-weight:800">${fmtCurrency(item.finalPrice)}</span></div>
         <div class="summary-row" style="border-top:1px solid rgba(255,255,255,0.08);margin-top:6px;padding-top:8px;"><span style="color:#94A3B8">الرصيد + هدية الموقع</span><span style="color:#34D399;font-weight:800">${item.baseCoins} + 50 = ${item.totalCoins} لورين</span></div>
       `;
-      document.getElementById('endpoint-notice').style.display = 'none';
       document.getElementById('checkout-modal').classList.add('open');
     }
 
