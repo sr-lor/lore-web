@@ -587,6 +587,12 @@
 
     <section id="subs-grid" class="subs-grid"></section>
 
+    <section style="margin-top:34px;background:#0E1525;border:1px solid rgba(255,255,255,0.09);border-radius:20px;padding:22px;overflow-x:auto;">
+      <h2 style="font-size:19px;font-weight:900;margin-bottom:6px;color:#F8FAFC;">مقارنة شاملة بين الباقات</h2>
+      <p style="font-size:12.5px;color:#94A3B8;margin-bottom:16px;">قارن المزايا وحدود الذكاء الاصطناعي لاختيار الباقة الأنسب لك</p>
+      <table id="plan-compare-table" style="width:100%;min-width:680px;border-collapse:collapse;text-align:center;font-size:12.5px;"></table>
+    </section>
+
     <h2 class="section-title">حزم شحن اللورين • خصم 2% و50 لورين هدية الشراء من الموقع</h2>
     <section id="coins-grid" class="coins-grid"></section>
 
@@ -600,7 +606,7 @@
         <span>•</span>
         <a href="/delete-account">حذف الحساب</a>
       </div>
-      <p>© 2026 منصة لور (LORE) • <a href="https://lore.srlor.com" style="color:#93C5FD;text-decoration:none;">lore.srlor.com</a></p>
+      <p>© 2026 منصة لور LORE • <a href="https://lore.srlor.com" style="color:#93C5FD;text-decoration:none;">lore.srlor.com</a></p>
     </footer>
   </div>
 
@@ -742,6 +748,7 @@
     function setCurrency(code) {
       selectedCurrency = CURRENCIES[code] ? code : 'SAR';
       renderSubscriptions();
+      renderPlanComparison();
       renderCoins();
     }
 
@@ -750,6 +757,43 @@
       document.getElementById('btn-monthly').classList.toggle('active', !annual);
       document.getElementById('btn-annual').classList.toggle('active', annual);
       renderSubscriptions();
+      renderPlanComparison();
+    }
+
+    function renderPlanComparison() {
+      const table = document.getElementById('plan-compare-table');
+      if (!table) return;
+      const planPrices = SUBSCRIPTIONS.map(sub => {
+        const reg = isAnnual ? +(sub.monthlyBase * 12).toFixed(2) : sub.monthlyBase;
+        const rate = isAnnual ? WEB_STRIPE_CONFIG.annualDiscount : WEB_STRIPE_CONFIG.monthlyDiscount;
+        return fmtCurrency(+(reg * (1 - rate)).toFixed(2));
+      });
+      const rows = [
+        { label: isAnnual ? 'السعر السنوي • خصم 3%' : 'السعر الشهري • خصم 3%', vals: planPrices, price: true },
+        { label: 'رصيد اللورين الشهري', vals: ['50', '80', '200', '650'] },
+        { label: 'هدية الشراء من الموقع', vals: ['+50', '+50', '+50', '+50'] },
+        { label: 'محرك رين الذكي', vals: ['التفكير الخفيف', 'التفكير العميق', 'مخرج الرواية المتقدم', 'الإدراكي الأسطوري'] },
+        { label: 'بنك الذاكرة الروائية', vals: ['قياسية', 'متصلة', 'روايات كاملة', 'مجلدات شاملة'] },
+        { label: 'مؤشر المشاعر الحية', vals: ['10 شخصيات', 'جميع الشخصيات', 'جميع الشخصيات', 'جميع الشخصيات'] },
+        { label: 'التوثيق والمجتمعات', vals: ['—', 'سماوية + مجتمع واحد', 'ملكية + مجتمعين', 'فضية + 5 مجتمعات'] },
+        { label: 'الفيديو والصوت', vals: ['—', '—', 'أولوية معالجة', '15 فيديو + استوديو صوت'] }
+      ];
+      table.innerHTML = `
+        <thead>
+          <tr style="background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.08);">
+            <th style="padding:12px;text-align:right;color:#94A3B8;font-weight:800;">الميزة</th>
+            ${SUBSCRIPTIONS.map(s => `<th style="padding:12px;color:${s.accent};font-weight:900;">${s.title}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+              <td style="padding:11px 12px;text-align:right;color:#CBD5E1;font-weight:700;">${r.label}</td>
+              ${r.vals.map((v, i) => `<td style="padding:11px 8px;${i === 2 ? 'background:rgba(59,130,246,0.06);' : ''}color:${r.price ? '#34D399' : v === '—' ? '#475569' : '#F8FAFC'};font-weight:${r.price ? '900' : '700'};">${v}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
     }
 
     function renderSubscriptions() {
@@ -833,9 +877,9 @@
         sku: isAnnual ? sub.skuAnnual : sub.skuMonthly,
         isSubscription: true,
         isAnnual,
-        title: sub.title + (isAnnual ? ' (سنوي)' : ' (شهري)'),
+        title: sub.title + (isAnnual ? ' • سنوي' : ' • شهري'),
         regular,
-        discountPct: isAnnual ? 20 : 10,
+        discountPct: 3,
         finalPrice,
         baseCoins: sub.coins,
         totalCoins: sub.coins + WEB_STRIPE_CONFIG.webBonusLorin
@@ -868,7 +912,7 @@
       document.getElementById('modal-title').textContent = item.title;
       document.getElementById('modal-summary').innerHTML = `
         <div class="summary-row"><span style="color:#94A3B8">السعر الأصلي</span><span style="text-decoration:line-through;color:#64748B">${fmtCurrency(item.regular)}</span></div>
-        <div class="summary-row"><span style="color:#94A3B8">سعر الموقع (-${item.discountPct}%)</span><span style="color:#38BDF8;font-weight:800">${fmtCurrency(item.finalPrice)}</span></div>
+        <div class="summary-row"><span style="color:#94A3B8">سعر الموقع • خصم ${item.discountPct}%</span><span style="color:#38BDF8;font-weight:800">${fmtCurrency(item.finalPrice)}</span></div>
         <div class="summary-row" style="border-top:1px solid rgba(255,255,255,0.08);margin-top:6px;padding-top:8px;"><span style="color:#94A3B8">الرصيد + هدية الموقع</span><span style="color:#34D399;font-weight:800">${item.baseCoins} + 50 = ${item.totalCoins} لورين</span></div>
       `;
       document.getElementById('checkout-modal').classList.add('open');
@@ -909,6 +953,7 @@
     }
 
     renderSubscriptions();
+    renderPlanComparison();
     renderCoins();
   </script>
 </body>

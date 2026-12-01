@@ -388,7 +388,25 @@
               }
             }
           });
-          paymentEl = elements.create('payment');
+          var paymentElOpts = {
+            wallets: {
+              applePay: 'auto',
+              googlePay: 'auto'
+            },
+            layout: {
+              type: 'tabs',
+              defaultCollapsed: false
+            }
+          };
+          if (opts.billingName || opts.billingEmail) {
+            paymentElOpts.defaultValues = {
+              billingDetails: {
+                name: opts.billingName || undefined,
+                email: opts.billingEmail || undefined
+              }
+            };
+          }
+          paymentEl = elements.create('payment', paymentElOpts);
           paymentEl.on('ready', function () {
             markReady();
           });
