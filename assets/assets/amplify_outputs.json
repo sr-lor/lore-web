@@ -250,6 +250,16 @@
               }
             },
             {
+              "type": "key",
+              "properties": {
+                "name": "userProfilesByUsername",
+                "queryField": "listUserProfileByUsername",
+                "fields": [
+                  "username"
+                ]
+              }
+            },
+            {
               "type": "auth",
               "properties": {
                 "rules": [
@@ -5612,6 +5622,16 @@
               }
             },
             {
+              "type": "key",
+              "properties": {
+                "name": "processedReceiptsByOwner",
+                "queryField": "listProcessedReceiptsByOwner",
+                "fields": [
+                  "owner"
+                ]
+              }
+            },
+            {
               "type": "auth",
               "properties": {
                 "rules": [
@@ -7353,17 +7373,38 @@
               "isRequired": false,
               "attributes": []
             },
-            "cashbackEarned": {
-              "name": "cashbackEarned",
-              "isArray": false,
-              "type": "Float",
-              "isRequired": false,
-              "attributes": []
-            },
             "customerAttached": {
               "name": "customerAttached",
               "isArray": false,
               "type": "Boolean",
+              "isRequired": false,
+              "attributes": []
+            },
+            "isGift": {
+              "name": "isGift",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false,
+              "attributes": []
+            },
+            "recipientUserId": {
+              "name": "recipientUserId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "recipientUsername": {
+              "name": "recipientUsername",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "recipientName": {
+              "name": "recipientName",
+              "isArray": false,
+              "type": "String",
               "isRequired": false,
               "attributes": []
             },
@@ -7776,6 +7817,12 @@
             },
             "buyerEmail": {
               "name": "buyerEmail",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "recipientUsername": {
+              "name": "recipientUsername",
               "isArray": false,
               "type": "String",
               "isRequired": false
