@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>الباقات والأسعار | لور LORE</title>
-  <meta name="description" content="اشترك في باقات رين الذكية واحصل على خصم 3% للاشتراكات و2% لباقات اللورين، بالإضافة إلى خصم سلة المشتريات 12% لمنتجين و18% لـ 3+ منتجات وخصم إضافي 10% للشراء الأول.">
+  <meta name="description" content="اشترك في باقات رين الذكية واحصل على خصم 3% للاشتراكات و2% لباقات اللورين، بالإضافة إلى خصم سلة المشتريات 7% لمنتجين و15% لـ 3+ منتجات وخصم إضافي 10% للشراء الأول مع +50 لورين هدية.">
   <meta property="og:title" content="الباقات والأسعار | لور LORE">
-  <meta property="og:description" content="عروض الموقع الرسمي لـ LORE: خصم 3% للاشتراكات، 2% للورين، 12%–18% للسلة المجمّعة، و10% إضافي للشراء الأول.">
+  <meta property="og:description" content="عروض الموقع الرسمي لـ LORE: خصم 3% للاشتراكات، 2% للورين، 7%–15% للسلة المجمّعة، و10% إضافي للشراء الأول.">
   <meta property="og:image" content="https://lore.srlor.com/icons/Icon-512.png">
   <meta name="theme-color" content="#2563EB">
   <link rel="icon" type="image/png" href="/icons/LORE.png">
@@ -552,17 +552,17 @@
         <span>عروض الشراء المباشر وسلة الفاتورة الواحدة</span>
       </div>
       <h1>وفّر رسوم المتاجر مع خصومات الموقع والفاتورة الواحدة</h1>
-      <p>خصم 3% للاشتراكات و2% لحزم اللورين — بالإضافة إلى خصم سلة المشتريات 12% لمنتجين و18% لـ 3 منتجات فأكثر + خصم إضافي 10% للشراء الأول فقط، مع +50 لورين هدية لكل عنصر.</p>
+      <p>خصم 3% للاشتراكات و2% لحزم اللورين — بالإضافة إلى خصم سلة المشتريات 7% لمنتجين و15% لـ 3 منتجات فأكثر + خصم إضافي 10% للشراء الأول فقط، مع +50 لورين هدية الشراء من الموقع.</p>
     </header>
 
     <div class="bonus-strip">
       <span class="bonus-item">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
-        +50 لورين هدية الموقع لكل عنصر في الفاتورة
+        +50 لورين هدية الشراء من الموقع
       </span>
       <span class="bonus-item">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
-        3% الاشتراكات • 2% اللورين • 12%–18% السلة • +10% للشراء الأول
+        3% الاشتراكات • 2% اللورين • 7%–15% السلة • +10% للشراء الأول
       </span>
       <span class="bonus-item">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -572,22 +572,22 @@
 
     <div class="toggle-wrap">
       <div class="billing-toggle">
-        <button id="btn-monthly" class="toggle-btn active" onclick="setBilling(false)">شهري (خصم 3%)</button>
-        <button id="btn-annual" class="toggle-btn" onclick="setBilling(true)">سنوي (خصم 3%)</button>
+        <button id="btn-monthly" class="toggle-btn active" onclick="setBilling(false)">شهري • خصم 3%</button>
+        <button id="btn-annual" class="toggle-btn" onclick="setBilling(true)">سنوي • خصم 3%</button>
       </div>
       <select id="currency-select" class="currency-select" onchange="setCurrency(this.value)">
-        <option value="SAR">ريال سعودي (SAR)</option>
-        <option value="USD">دولار أمريكي (USD)</option>
-        <option value="AED">درهم إماراتي (AED)</option>
-        <option value="QAR">ريال قطري (QAR)</option>
-        <option value="EUR">يورو (EUR)</option>
-        <option value="GBP">جنيه إسترليني (GBP)</option>
+        <option value="SAR">ريال سعودي • SAR</option>
+        <option value="USD">دولار أمريكي • USD</option>
+        <option value="AED">درهم إماراتي • AED</option>
+        <option value="QAR">ريال قطري • QAR</option>
+        <option value="EUR">يورو • EUR</option>
+        <option value="GBP">جنيه إسترليني • GBP</option>
       </select>
     </div>
 
     <section id="subs-grid" class="subs-grid"></section>
 
-    <h2 class="section-title">حزم شحن اللورين (خصم 2% + 50 لورين هدية لكل حزمة)</h2>
+    <h2 class="section-title">حزم شحن اللورين • خصم 2% و50 لورين هدية الشراء من الموقع</h2>
     <section id="coins-grid" class="coins-grid"></section>
 
     <footer class="footer">
@@ -631,8 +631,8 @@
       monthlyDiscount: 0.03,
       annualDiscount: 0.03,
       coinPackDiscount: 0.02,
-      bundleTwoDiscount: 0.12,
-      bundleThreePlusDiscount: 0.18,
+      bundleTwoDiscount: 0.07,
+      bundleThreePlusDiscount: 0.15,
       firstPurchaseExtraDiscount: 0.10,
       webBonusLorin: 50
     };
